@@ -30,7 +30,8 @@ tools:[
  {n:"클로드 듀엣",mk:"앤트로픽",kr:"12월 10일(미국 시간) 정식 출시, 대기 없음",fee:"Claude Pro(월 20달러) 이상 요금제에 포함",where:"웹, iOS·안드로이드·맥 앱",role:"강사 시연",f:{web:1,pc:1}},
  {n:"뮤즈",mk:"메타",kr:"12월 10일 정식 출시, 만 18세 이상",fee:"무료(주 1억 토큰으로 보도), Power 월 20달러, Maximum 월 100달러",where:"웹(muse.ai), iOS·안드로이드 앱",role:"실습 주력",f:{free:1,web:1,pc:1},main:1},
  {n:"그록 봇",mk:"xAI",kr:"공식 문서에 한국 제외 문구 없음",fee:"X 구독 Premium(월 30달러) 이상에 포함",where:"데스크톱(윈도·맥·리눅스), iOS·안드로이드 앱",role:"소개만",f:{pc:1}},
- {n:"피클",mk:"Pickle, Inc.",kr:"이용 중",fee:"한국 계정 무료. 하루 한도 새벽 4시 초기화",where:"iOS·안드로이드 앱",role:"생활 업무용 소개",f:{free:1}}
+ {n:"피클",mk:"Pickle, Inc.",kr:"이용 중",fee:"한국 계정 무료. 하루 한도 새벽 4시 초기화",where:"iOS·안드로이드 앱",role:"생활 업무용 소개",f:{free:1}},
+ {n:"챗GPT 닷츠",mk:"OpenAI",kr:"12월 2일부터 Plus 이상 요금제에 전 세계 제공, 만 18세 이상",fee:"ChatGPT Plus·Pro·Business 요금제에 포함",where:"ChatGPT 웹·데스크톱·모바일, Slack·Teams",role:"비교 소개",f:{web:1,pc:1}}
 ],
 crit:[
  ["하는 일","올린 자료를 읽고 답, 요약, 학습 자료를 만든다","연결한 서비스에 들어가 읽고 쓰고 실행한다"],
@@ -85,6 +86,9 @@ refs:[
   ["이코노믹리뷰: 클로드 듀엣 정식 출시 (2026.12.11)","https://www.econovill.com/news/articleView.html?idxno=760434"],
   ["머니투데이: 클로드 듀엣 출시 (2026.12.11)","https://www.mt.co.kr/tech/2026/12/11/2026121107462793221"],
   ["디지털데일리: 듀엣·닷츠·뮤즈 개인 에이전트 경쟁","https://www.ddaily.co.kr/page/view/2026102310555652890"],
+  ["OpenAI: Introducing dots (2026.09.29)","https://openai.com/index/introducing-dots/"],
+  ["OpenAI: Bringing dots to more people in ChatGPT (2026.12.02)","https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"],
+  ["OpenAI 도움말: ChatGPT release notes (dots 항목)","https://help.openai.com/en/articles/6825453-chatgpt-release-notes"],
   ["foxcg: 뮤즈 한국 정식 출시 정리","https://foxcg.com/meta-muse-korea-launch"],
   ["디지털마케터: 메타 뮤즈 사용법, 가격, 보안","https://www.digitalmarketer.co.kr/insights/meta-muse-personal-ai-agent"],
   ["The Underdogs: 메타 뮤즈 한국 출시 사용기","https://the-underdogs.kr/news/meta-muse-korea-availability"],
