@@ -97,22 +97,6 @@ addEventListener('resize',()=>{if($('#overview').classList.contains('open'))size
   render();window.__pb={set:(p,o,h2)=>{preset=p;on=o;render();hl=h2;paint()}};
 })();
 
-/* ---------- M2 grounding simulator ---------- */
-(function(){
-  const Q=$('#gsQs'),Dd=$('#gsDocs');
-  D.docs.forEach(d=>{const e=h('div','doc');e.dataset.id=d.id;e.innerHTML=`<h4><span class="cite">${d.id}</span>${d.name}<span class="src">${d.src}</span></h4>`+d.ps.map((p,i)=>`<p data-i="${i}">${p}</p>`).join('');Dd.appendChild(e)});
-  D.qs.forEach((q,i)=>{const b=h('button','q',`<span class="qn">질문 ${pad(i+1)}</span>${q.q}`);b.onclick=()=>sel(i);Q.appendChild(b)});
-  function mark(cs){$$('.doc',Dd).forEach(d=>{const id=+d.dataset.id;const hit=cs.filter(c=>c[0]===id);d.classList.toggle('on',hit.length>0);d.classList.toggle('dim',cs.length>0&&!hit.length);
-      $$('p',d).forEach(p=>p.classList.toggle('hl',hit.some(c=>c[1]===+p.dataset.i)))})}
-  function sel(i){const q=D.qs[i];$$('.q',Q).forEach((b,k)=>b.classList.toggle('on',k===i));
-    const ids=[...new Set(q.c.map(c=>c[0]))];
-    const A=$('#gsAns');A.classList.toggle('none',!!q.none);
-    A.innerHTML=`<div class="who">${q.none?'노트북 답변 · 근거 없음':'노트북 답변 · 올린 자료 기준'}</div><p>${q.a}${ids.map(id=>`<span class="cite" data-id="${id}">${id}</span>`).join('')}</p>`;
-    $$('.cite',A).forEach(c=>c.onclick=()=>mark(q.c.filter(x=>x[0]===+c.dataset.id)));
-    mark(q.c);if(q.none)$$('.doc',Dd).forEach(d=>d.classList.add('dim'));}
-  sel(0);window.__gs=sel;
-})();
-
 /* ---------- limits ---------- */
 let plan='free';
 function countUp(){const s=$('.s-lim');s.classList.toggle('pro',plan==='pro');
@@ -176,16 +160,6 @@ function countUp(){const s=$('.s-lim');s.classList.toggle('pro',plan==='pro');
   set(0);window.__seq=set;
 })();
 
-/* ---------- M4b notebook vs agent ---------- */
-(function(){const C=$('#vsCrit');
-  D.crit.forEach((c,i)=>{const b=h('button','chip',c[0]);b.onclick=()=>sel(i);C.appendChild(b)});
-  function sel(i){$$('.chip',C).forEach((b,k)=>b.classList.toggle('on',k===i));const c=D.crit[i];
-    [['#vsNb',c[1]],['#vsAg',c[2]]].forEach(([s,v])=>{const e=$(s);e.style.opacity=0;setTimeout(()=>{e.textContent=v;e.style.opacity=1},PRINT?0:160)});
-    if(PRINT){$('#vsNb').textContent=c[1];$('#vsAg').textContent=c[2];$('#vsNb').style.opacity=1;$('#vsAg').style.opacity=1}}
-  sel(4);window.__vs=sel;
-})();
-
-
 /* ---------- chapter nav ---------- */
 const CH=D.chapters, chStart={};slides.forEach((s,k)=>{if(!(s.dataset.ch in chStart))chStart[s.dataset.ch]=k});
 const chnav=$('#chnav');CH.forEach(c=>{const b=h('button','',c);b.onclick=()=>go(chStart[c]);chnav.appendChild(b)});
@@ -227,27 +201,17 @@ if(!PRINT&&!RM){stage.addEventListener('mousemove',e=>{const r=stage.getBounding
     $('#slotInsp').innerHTML=`<div class="k">빈칸</div><div class="slot">{${s[0]}}</div><div class="el">요소 · ${s[1]}</div><div class="what">${s[1]}에는 ${s[2]}을(를) 넣습니다. 같은 요소의 빈칸은 함께 표시됩니다.</div><div class="val"><small>예시 값</small><p>${s[3]}</p></div>`}
   $$('.sl',pre).forEach(x=>x.onclick=()=>sel(+x.dataset.i));sel(3);window.__slot=sel;})();
 
-/* ---------- risk flip cards ---------- */
-(function(){const mk=(id,arr)=>{const G=$('#'+id);if(!G)return;arr.forEach((r,k)=>{const c=h('div','c tiltless');c.setAttribute('data-a','');c.style.setProperty('--i',k+2);
-  c.innerHTML=`<div class="in"><div class="fc"><div class="n">위험 ${r[0]}</div><b>${r[1]}</b><small>근거</small><p>${r[2]}</p><div class="hint"><span>눌러서 대응 보기</span><span>→</span></div></div><div class="fc bk"><div class="n">위험 ${r[0]} · 연수에서의 대응</div><b>${r[1]}</b><small>대응</small><p>${r[3]}</p><div class="hint"><span>다시 누르면 근거</span><span>←</span></div></div></div>`;
-  c.onclick=()=>c.classList.toggle('flip');G.appendChild(c)})};
-  mk('risk1',D.risks.slice(0,4));mk('risk2',D.risks.slice(4));
-  window.__risk=(id,idx)=>{$$('#'+id+' .c').forEach((c,k)=>c.classList.toggle('flip',idx.includes(k)))};})();
-
-/* ---------- changes switcher ---------- */
-(function(){const T=$('#chgTb');if(!T)return;const sec=T.closest('.slide');let mode='prop';
-  function r(){T.innerHTML=D.changes.map((c,k)=>`<div class="r"><span class="i">${pad(k+1)}</span><span class="tx">${mode==='orig'?c[0]:c[1]}<span class="why">${c[2]}</span></span></div>`).join('');
-    sec.classList.toggle('orig',mode==='orig');$$('#chgSw button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode))}
-  $$('#chgSw button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;r()});r();window.__chg=m=>{mode=m;r()};})();
-
 /* ---------- references & credits ---------- */
 (function(){const all=[];D.refs.forEach(([t,l])=>l.forEach(x=>all.push([t,x])));
-  // order: Gemini(5), agents(18), rules(3)
-  const order=[...all.filter(a=>a[0].startsWith('Gemini')),...all.filter(a=>a[0]==='에이전트 도구'),...all.filter(a=>a[0]==='규정과 지침')];
+  // order: Gemini, rules, agents, incidents (as in data)
+  const order=all;
   const li=(x,n)=>`<li value="${n}"><span class="no">${pad(n)}</span><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a><span class="u">${x[1]}</span></li>`;
   const col=(items,start)=>{let html='',last='';items.forEach((it,k)=>{if(it[0]!==last){if(last)html+='</ol>';html+=`<h5>${it[0]}</h5><ol>`;last=it[0]}html+=li(it[1],start+k)});return '<div>'+html+'</ol></div>'};
-  const c1=$('#refCols1');c1.innerHTML=col(order.slice(0,5),1)+col(order.slice(5,10),6)+col(order.slice(10,15),11);
-  const c2=$('#refCols2');c2.innerHTML=col(order.slice(15,19),16)+col(order.slice(19,23),20)+col(order.slice(23,26),24);
+  const cols=(a,b)=>{const n=b-a,k=Math.ceil(n/3);let h='';for(let i=a;i<b;i+=k)h+=col(order.slice(i,Math.min(b,i+k)),i+1);return h};
+  const M=order.length;
+  $('#refCols1').innerHTML=cols(0,Math.min(15,M));
+  $('#refCols2').innerHTML=cols(15,Math.min(30,M));
+  $('#refCols3').innerHTML=cols(30,M);
   const C=$('#credG');D.creds.forEach(c=>C.appendChild(h('div','it',`<div class="th"><img src="assets/img/${c[0]}" alt="${c[1]}"></div><b>${c[1]}</b><span>${c[2]}<br>${c[3]}</span>`)));
 })();
 
