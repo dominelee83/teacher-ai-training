@@ -1,6 +1,6 @@
 # 초등교사 AI 활용 연수 인터랙티브 발표자료
 
-초등교사 대상 AI 활용 연수를 위한 인터랙티브 발표자료(41장)입니다.
+초등교사 대상 AI 활용 연수를 위한 인터랙티브 발표자료(42장)입니다.
 
 - 발표자료(GitHub Pages): https://dominelee83.github.io/teacher-ai-training/
 - PDF 파일: [teacher_ai_training.pdf](teacher_ai_training.pdf)
@@ -9,9 +9,9 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 41장 인터랙티브 발표자료 |
+| `index.html` | 42장 인터랙티브 발표자료 |
 | `assets/` | 스타일(css), 스크립트(js), 글꼴(fonts), 이미지(img) |
-| `teacher_ai_training.pdf` | 발표자료 PDF판(41쪽) |
+| `teacher_ai_training.pdf` | 발표자료 PDF판(42쪽) |
 
 ## 사용 방법
 
