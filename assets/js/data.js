@@ -77,7 +77,9 @@ refs:[
  ["Gemini 노트북과 Gemini",[
   ["Google 블로그: 노트북LM이 제미나이 노트북으로 (2026.07.16)","https://blog.google/intl/ko-kr/company-news/technology/notebooklm-gemini-notebook/"],
   ["Google for Education: Gemini Notebook","https://edu.google.com/intl/ALL_kr/ai-gemini-notebook/"],
-  ["Google 블로그: 제미나이에게 업무를 맡겨보세요 (2026.11.18)","https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/"]]],
+  ["Google 블로그: 제미나이에게 업무를 맡겨보세요 (2026.11.18)","https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/"],
+  ["Google 블로그: Turn notes into comics with Gemini Notebook (2026.12.08)","https://blog.google/innovation-and-ai/products/gemini-notebook/comic/"],
+  ["Gemini Notebook 도움말: Generate comics in Gemini Notebook","https://support.google.com/gemininotebook/answer/19048732"]]],
  ["규정과 지침",[
   ["한국교육신문: 2026학년도 학생부 기재요령","https://www.hangyo.com/news/article.html?no=106796"],
   ["연합뉴스: 초·중등 생성형 AI 활용 가이드 배포 계획 (2026.12.04)","https://supple.kr/news/cmx8ebhl52771sra1e4ulgcwt"],
