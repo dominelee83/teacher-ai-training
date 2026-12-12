@@ -242,12 +242,12 @@ if(!PRINT&&!RM){stage.addEventListener('mousemove',e=>{const r=stage.getBounding
 
 /* ---------- references & credits ---------- */
 (function(){const all=[];D.refs.forEach(([t,l])=>l.forEach(x=>all.push([t,x])));
-  // order: Gemini(3), agents(18), rules(3)
+  // order: Gemini(5), agents(18), rules(3)
   const order=[...all.filter(a=>a[0].startsWith('Gemini')),...all.filter(a=>a[0]==='에이전트 도구'),...all.filter(a=>a[0]==='규정과 지침')];
   const li=(x,n)=>`<li value="${n}"><span class="no">${pad(n)}</span><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a><span class="u">${x[1]}</span></li>`;
   const col=(items,start)=>{let html='',last='';items.forEach((it,k)=>{if(it[0]!==last){if(last)html+='</ol>';html+=`<h5>${it[0]}</h5><ol>`;last=it[0]}html+=li(it[1],start+k)});return '<div>'+html+'</ol></div>'};
   const c1=$('#refCols1');c1.innerHTML=col(order.slice(0,5),1)+col(order.slice(5,10),6)+col(order.slice(10,15),11);
-  const c2=$('#refCols2');c2.innerHTML=col(order.slice(15,18),16)+col(order.slice(18,21),19)+col(order.slice(21,24),22);
+  const c2=$('#refCols2');c2.innerHTML=col(order.slice(15,19),16)+col(order.slice(19,23),20)+col(order.slice(23,26),24);
   const C=$('#credG');D.creds.forEach(c=>C.appendChild(h('div','it',`<div class="th"><img src="assets/img/${c[0]}" alt="${c[1]}"></div><b>${c[1]}</b><span>${c[2]}<br>${c[3]}</span>`)));
 })();
 
