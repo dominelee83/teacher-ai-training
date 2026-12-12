@@ -336,7 +336,7 @@ body.print #chnav{display:none}
 .s-ref .cols{gap:44px}
 .s-ref h5{margin-top:6px}
 .s-ref ol+h5{margin-top:22px}
-.s-cred .cols{grid-template-columns:1fr 1fr}
+.s-cred .cols{grid-template-columns:repeat(3,1fr)}
 .s-cred .g{margin-top:22px;grid-template-columns:repeat(7,1fr);gap:14px}
 .s-cred .it .th{height:96px}
 .s-cred .it b{font-size:13px}
@@ -366,3 +366,14 @@ body.print #chnav{display:none}
 .s-why .scope .core{font:800 44px Pretendard,sans-serif;letter-spacing:-.03em;fill:#F6F5F0}
 .s-why .scope .sub{font:600 14px Pretendard,sans-serif;fill:#DCE4FB}
 .s-why .scope .cap{font:600 15px Pretendard,sans-serif;fill:#9A9CA1}
+
+/* ---- five tools (dots added) ---- */
+.s-tools .cards{grid-template-columns:repeat(5,1fr);gap:12px}
+.s-tools .card{padding:22px 18px 18px}
+.s-tools .card h4{font-size:29px;margin:8px 0 16px}
+.s-tools .card dl{grid-template-columns:54px 1fr;gap:9px 8px;font-size:14.5px}
+.s-tools .card .role{font-size:13.5px}
+.s-two .outside.one{grid-template-columns:240px 1fr}
+.s-two .c .fit{font-size:15.5px;line-height:1.6;color:var(--ink2);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.s-two .c .fit:first-of-type{border-top:0;padding-top:0}
+.s-two .c .fit b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--acc);margin-bottom:6px}
