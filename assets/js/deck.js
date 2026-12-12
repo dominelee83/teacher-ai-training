@@ -131,7 +131,7 @@ function countUp(){const s=$('.s-lim');s.classList.toggle('pro',plan==='pro');
   function apply(){const cards=$$('.card',C);let n=0;D.tools.forEach((t,i)=>{const ok=[...act].every(f=>t.f[f]);cards[i].classList.toggle('off',!ok);if(ok)n++});
     $$('#tlF .chip').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'?act.size===0:act.has(b.dataset.f)));
     $$('#tlF .chip').forEach(b=>b.classList.toggle('acc',b.dataset.f!=='all'));
-    $('#tlFn').textContent=act.size?`조건에 맞는 도구 ${n}개`:'네 도구 전체';}
+    $('#tlFn').textContent=act.size?`조건에 맞는 도구 ${n}개`:'다섯 도구 전체';}
   $$('#tlF .chip').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f==='all')act.clear();else act.has(f)?act.delete(f):act.add(f);apply()});
   apply();window.__tools=fs=>{act.clear();fs.forEach(f=>act.add(f));apply()};
 })();
@@ -242,12 +242,12 @@ if(!PRINT&&!RM){stage.addEventListener('mousemove',e=>{const r=stage.getBounding
 
 /* ---------- references & credits ---------- */
 (function(){const all=[];D.refs.forEach(([t,l])=>l.forEach(x=>all.push([t,x])));
-  // order: Gemini(3), agents(15), rules(3)
+  // order: Gemini(3), agents(18), rules(3)
   const order=[...all.filter(a=>a[0].startsWith('Gemini')),...all.filter(a=>a[0]==='에이전트 도구'),...all.filter(a=>a[0]==='규정과 지침')];
   const li=(x,n)=>`<li value="${n}"><span class="no">${pad(n)}</span><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a><span class="u">${x[1]}</span></li>`;
   const col=(items,start)=>{let html='',last='';items.forEach((it,k)=>{if(it[0]!==last){if(last)html+='</ol>';html+=`<h5>${it[0]}</h5><ol>`;last=it[0]}html+=li(it[1],start+k)});return '<div>'+html+'</ol></div>'};
   const c1=$('#refCols1');c1.innerHTML=col(order.slice(0,5),1)+col(order.slice(5,10),6)+col(order.slice(10,15),11);
-  const c2=$('#refCols2');c2.innerHTML=col(order.slice(15,18),16)+col(order.slice(18,21),19);
+  const c2=$('#refCols2');c2.innerHTML=col(order.slice(15,18),16)+col(order.slice(18,21),19)+col(order.slice(21,24),22);
   const C=$('#credG');D.creds.forEach(c=>C.appendChild(h('div','it',`<div class="th"><img src="assets/img/${c[0]}" alt="${c[1]}"></div><b>${c[1]}</b><span>${c[2]}<br>${c[3]}</span>`)));
 })();
 
