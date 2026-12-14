@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>요점 자료 · 교수·수업·평가·기록 워크플로우</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;src:url(assets/fonts/Pretendard-Regular.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;src:url(assets/fonts/Pretendard-SemiBold.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;src:url(assets/fonts/Pretendard-Bold.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;src:url(assets/fonts/Pretendard-ExtraBold.subset.woff2) format("woff2")}
+:root{--canvas:#F6F5F0;--paper:#fff;--ink:#141518;--ink2:#2C2E33;--mute:#6B6D72;--line:#E2E0DA;--acc:#1D4ED8;--acc8:rgba(29,78,216,.08);--acc16:rgba(29,78,216,.16);
+--c1:#1D4ED8;--c2:#0F766E;--c3:#B45309;--c4:#7C3AED}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DEDCD5;color:var(--ink);font-family:"Pretendard","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
+.bar a{color:#fff;text-decoration:none;padding:8px 14px;border:1px solid rgba(255,255,255,.35)}
+.bar a.dl{background:var(--acc);border-color:var(--acc)}
+.bar span{color:#B9BBC0;font-weight:500}
+.wrap{padding:24px 0 40px;display:flex;justify-content:center}
+#sheet{width:1600px;height:1131px;background:var(--canvas);position:relative;padding:54px 64px 40px;transform-origin:top left;box-shadow:0 10px 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.hd{display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:20px}
+.kick{font-size:14px;font-weight:800;letter-spacing:.16em;color:var(--acc)}
+h1{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1.12;margin-top:10px}
+h1 em{font-style:normal;color:var(--acc)}
+.hd p{font-size:18px;line-height:1.55;color:var(--ink2);font-weight:500}
+.hd p b{color:var(--ink)}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--mute);margin:22px 0 10px}
+/* setup row */
+.setup{display:grid;grid-template-columns:1.05fr 34px 1.1fr 34px 1fr;align-items:stretch}
+.arr{display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--acc)}
+.st{background:var(--paper);border:1px solid var(--ink);padding:16px 18px}
+.st.dk{background:var(--ink);color:#fff}
+.st small{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--acc)}
+.st.dk small{color:#9DB7F5}
+.st b{display:block;font-size:21px;font-weight:800;margin:4px 0 6px;letter-spacing:-.02em}
+.st p{font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.st.dk p{color:#C9CBCF}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}
+.files span{font-size:13.5px;padding:4px 8px;border:1px solid var(--line);background:#FAFAF8;color:var(--ink2)}
+.files span i{font-style:normal;font-weight:800;color:var(--acc);margin-right:4px}
+/* cycle */
+.cyc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.cd{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);display:flex;flex-direction:column;position:relative}
+.cd .top{padding:14px 18px 10px;display:flex;align-items:baseline;gap:10px}
+.cd .no{font-size:34px;font-weight:800;color:var(--c);letter-spacing:-.04em;line-height:1}
+.cd .nm{font-size:25px;font-weight:800;letter-spacing:-.03em}
+.cd .nm small{display:block;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:2px}
+.cd .row{padding:0 18px 10px}
+.cd .k{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--c);margin-bottom:4px}
+.cd .row p{font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.cd .row p b{color:var(--ink)}
+.cd pre{font-family:inherit;white-space:pre-wrap;background:var(--ink);color:#E6E6E3;font-size:13.6px;line-height:1.6;padding:12px 14px;margin:0 18px 12px}
+.cd pre mark{background:transparent;color:#9DB7F5;font-weight:700}
+.cd .chk{margin-top:auto;background:color-mix(in srgb,var(--c) 9%,#fff);border-top:1px solid color-mix(in srgb,var(--c) 30%,#fff);padding:11px 18px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.cd .chk b{color:var(--c);font-weight:800;margin-right:6px}
+.cd:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;color:var(--ink);z-index:2}
+.loop{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.loop .ln{flex:1;height:0;border-top:2px dashed var(--mute);position:relative}
+.loop .tag{background:var(--ink);color:#fff;padding:5px 12px;font-weight:700}
+/* bottom */
+.bt{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:22px;margin-top:20px}
+.bx{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
+.bx h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.bx h3 span{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--acc)}
+.steps{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:center;text-align:center}
+.steps div{border:1px solid var(--ink);padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35}
+.steps div small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.steps div.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps div.hot small{color:#D6E0FB}
+.steps i{font-style:normal;font-weight:800;color:var(--acc)}
+.bx .note{font-size:13.5px;line-height:1.5;color:var(--ink2);margin-top:10px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs div{border-top:2px solid var(--ink);padding-top:8px}
+.vs b{font-size:17px;font-weight:800}
+.vs p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.vs em{font-style:normal;font-weight:700;color:var(--acc)}
+.rules{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rules li{font-size:13.8px;line-height:1.45;color:var(--ink2);padding-left:30px;position:relative}
+.rules li b{display:block;color:var(--ink);font-size:14.5px}
+.rules li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:22px;height:22px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ft{margin-top:auto;display:flex;justify-content:space-between;gap:30px;font-size:12px;line-height:1.5;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.ft b{color:var(--ink2)}
+@media print{
+  @page{size:1600px 1131px;margin:0}
+  html,body{background:var(--canvas)}
+  .bar{display:none}
+  .wrap{padding:0;display:block}
+  #sheet{transform:none!important;box-shadow:none;margin:0}
+}
+body.print .bar{display:none}
+body.print .wrap{padding:0;display:block}
+body.print #sheet{transform:none!important;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="index.html">← 연수 자료로</a>
+  <span>요점 자료 · 한 장 인포그래픽</span>
+  <a class="dl" href="upload-3c08b55da1dbee13.pdf" download>PDF 내려받기</a>
+</div>
+<div class="wrap"><div id="frame"><div id="sheet">
+
+<header class="hd">
+  <div>
+    <div class="kick">초등교사 AI 활용 연수 · 요점 자료</div>
+    <h1>교수·수업·평가·기록,<br><em>한 폴더</em>에서 이어서 맡깁니다.</h1>
+  </div>
+  <p><b>자료는 한 폴더에, 에이전트는 교사마다.</b> 담당자가 기준을 공유 폴더에 올리고, 교사는 개인 AI 에이전트로 그 기준을 읽어 우리 반 일을 합니다. <b>판단과 입력은 교사가 합니다.</b></p>
+</header>
+
+<div class="lbl">준비 · 공유 폴더와 개인 에이전트</div>
+<div class="setup">
+  <div class="st">
+    <small>① 담당자</small>
+    <b>공유 드라이브 폴더 하나</b>
+    <div class="files">
+      <span><i>00</i>폴더 사용 안내</span><span><i>03</i>학생 답안 (가명)</span>
+      <span><i>01</i>수업계획 · 교육과정</span><span><i>04</i>수업 관찰기록 (가명)</span>
+      <span><i>02</i>평가계획 · 채점기준</span><span><i>05</i>교과학습발달상황 안내</span>
+    </div>
+  </div>
+  <div class="arr">→</div>
+  <div class="st dk">
+    <small>② 교사별 개인 에이전트</small>
+    <b>같은 기준, 우리 반 자료</b>
+    <p>공유는 학년 교사에게 <b style="display:inline;font-size:inherit;color:#fff">보기 권한</b>으로. 학생 자료(03·04)는 각자 개인 드라이브에 두고 두 곳을 함께 읽게 합니다. 도구: 드라이브의 <b style="display:inline;font-size:inherit;color:#fff">Gemini에게 물어보기</b>, Gemini 앱, 뮤즈.</p>
+  </div>
+  <div class="arr">→</div>
+  <div class="st">
+    <small>③ 교사 확인</small>
+    <b>대조하고, 고치고, 직접 입력</b>
+    <p>답의 인용 번호를 눌러 원문과 대조합니다. 숫자와 날짜는 다시 셉니다. 등급과 학생부 문장은 교사가 정하고 직접 씁니다.</p>
+  </div>
+</div>
+
+<div class="lbl">네 단계 · 단계마다 맡길 일, 지시문 핵심, 교사가 볼 곳</div>
+<div class="cyc">
+  <section class="cd" style="--c:var(--c1)">
+    <div class="top"><span class="no">01</span><span class="nm">교수<small>교육과정 · 단원 재구성</small></span></div>
+    <div class="row"><div class="k">맡길 일</div><p>성취기준이 <b>몇 차시에 어떻게 나뉘는지</b> 표로 정리</p></div>
+    <pre>01_수업계획과 02_평가계획을 근거로 성취기준 [6수02-02][6수02-03]의 <mark>배정 차시와 평가 시점</mark>을 표로. 문서에 없는 내용은 지어내지 마.</pre>
+    <div class="chk"><b>확인</b>빠진 개념, 한 차시에 몰린 내용</div>
+  </section>
+  <section class="cd" style="--c:var(--c2)">
+    <div class="top"><span class="no">02</span><span class="nm">수업<small>차시 흐름 · 학생별 지원</small></span></div>
+    <div class="row"><div class="k">맡길 일</div><p>관찰된 어려움을 반영한 <b>도입-전개-정리</b>와 학생별 지원표</p></div>
+    <pre>04_관찰기록의 어려움을 반영해 7·8차시 흐름표와 학생별 지원표를 만들어 줘. <mark>80분을 넘기지 말고 시간 합계</mark>를 적어 줘.</pre>
+    <div class="chk"><b>확인</b>시간 합계. 실습에서 15+60+10=85분 오류</div>
+  </section>
+  <section class="cd" style="--c:var(--c3)">
+    <div class="top"><span class="no">03</span><span class="nm">평가<small>채점 보조표 · 피드백</small></span></div>
+    <div class="row"><div class="k">맡길 일</div><p>채점기준으로 <b>단계, 근거 답안 문장, 한 줄 피드백</b> 정리</p></div>
+    <pre>02_채점기준으로 03_학생답안의 채점 보조표를 만들어 줘. 두 단계에 걸치는 답안은 <mark>"교사 확인"</mark>으로 표시해 줘.</pre>
+    <div class="chk"><b>확인</b>단계는 교사가 확정. 재확인 표시 학생부터</div>
+  </section>
+  <section class="cd" style="--c:var(--c4)">
+    <div class="top"><span class="no">04</span><span class="nm">기록<small>교과학습발달상황 초안</small></span></div>
+    <div class="row"><div class="k">맡길 일</div><p>문장마다 <b>근거 문서가 붙은</b> 학생별 초안 2~3문장</p></div>
+    <pre>채점 보조표와 04_관찰기록으로 초안을 써 줘. 05_안내의 금지 표현과 글자 수를 지키고 <mark>문장마다 근거 문서</mark>를 붙여 줘.</pre>
+    <div class="chk"><b>확인</b>관찰에 없는 칭찬은 지우고, 학생부엔 직접 입력</div>
+  </section>
+</div>
+<div class="loop"><span class="tag">다시 01로</span><span class="ln"></span><span>평가와 기록에서 드러난 어려움이 다음 차시 수업 계획으로 돌아갑니다</span></div>
+
+<div class="bt">
+  <div class="bx">
+    <h3>일정은 캘린더로 <span>표 → 확인 → 등록</span></h3>
+    <div class="steps">
+      <div>표로만 받기<small>일정·날짜·근거 문장</small></div><i>→</i>
+      <div>교사가 고르기<small>"확인 필요" 먼저</small></div><i>→</i>
+      <div class="hot">"등록"이라고 말하기<small>고른 번호만</small></div>
+    </div>
+    <p class="note">Gemini 앱은 <b>@Google Drive</b>로 읽고 <b>@Google Calendar</b>로 넣으며, 만든 일정을 실행 취소할 수 있습니다. 뮤즈는 허용한 권한 안에서 바로 실행하므로 "등록 전에는 쓰지 마"를 꼭 넣습니다.</p>
+  </div>
+  <div class="bx">
+    <h3>어떤 에이전트로 <span>고르는 기준</span></h3>
+    <div class="vs">
+      <div><b>워크스페이스 Gemini</b><p>폴더 안 파일만 근거로 써서 대조가 쉽습니다. <em>평가·기록 초안</em>에 맞습니다.</p></div>
+      <div><b>뮤즈</b><p>읽기 → 정리 → 등록을 여러 단계로 잇습니다. <em>일정 등록 같은 반복 업무</em>에 맞습니다.</p></div>
+    </div>
+  </div>
+  <div class="bx">
+    <h3>지킬 네 가지 <span>안전</span></h3>
+    <ul class="rules">
+      <li data-n="1"><b>가명으로 올리기</b>실명, 연락처, 건강 정보는 넣지 않습니다</li>
+      <li data-n="2"><b>권한은 최소로</b>연수용 폴더만, 필요한 읽기·쓰기만</li>
+      <li data-n="3"><b>한 번 더 묻기</b>"원문과 다른 칸만 보여 줘"로 대조</li>
+      <li data-n="4"><b>보내기·입력은 교사</b>학부모 안내도 초안까지만</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="ft">
+  <div><b>출처</b> 경기도교육청, 2026학년도 초 5~6학년 수업-평가 계획 예시자료(6학년 수학 4단원 비와 비율) · Google 도움말, Workspace with Gemini 소스 사용법 / Gemini 앱 캘린더 · Axios(2026.07.24), Meta 뉴스룸(뮤즈) · 한국교육신문, 2026학년도 학생부 기재요령 · 개인정보위 생성형 AI 이용자 가이드</div>
+  <div style="white-space:nowrap">본 연수 자료의 요점 자료 · Lee YongHan · 2026.12</div>
+</footer>
+
+</div></div></div>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get('print')==='1'){document.body.classList.add('print');return}
+  const s=document.getElementById('sheet'),f=document.getElementById('frame');
+  function fit(){const k=Math.min(1,(innerWidth-32)/1600);s.style.transform='scale('+k+')';f.style.width=(1600*k)+'px';f.style.height=(1131*k)+'px'}
+  addEventListener('resize',fit);fit();
+})();
+</script>
+</body>
+</html>
